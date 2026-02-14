@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Happy Valentine's Day 💘</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Background Layers -->
+    <div class="background">
+        <div class="gradient-overlay"></div>
+        <div class="particles-container" aria-hidden="true">
+            <div class="heart-particle"></div>
+            <div class="heart-particle"></div>
+            <div class="heart-particle"></div>
+            <div class="heart-particle"></div>
+            <div class="heart-particle"></div>
+            <div class="heart-particle"></div>
+            <div class="heart-particle"></div>
+            <div class="heart-particle"></div>
+            <div class="bokeh"></div>
+            <div class="bokeh"></div>
+            <div class="bokeh"></div>
+            <div class="bokeh"></div>
+            <div class="bokeh"></div>
+            <div class="bokeh"></div>
+            <div class="glitter"></div>
+            <div class="glitter"></div>
+            <div class="glitter"></div>
+            <div class="glitter"></div>
+        </div>
+    </div>
+
+    <!-- Sound Toggle -->
+    <button class="sound-toggle" aria-label="Toggle sound" id="soundToggle">
+        <span class="sound-icon">🔊</span>
+    </button>
+
+    <!-- Intro Screen -->
+    <div class="intro-screen" id="introScreen">
+        <div class="intro-content">
+            <h1 class="intro-title">Happy Valentine's Day 💘</h1>
+            <p class="intro-subtitle">A little something from Anjal to Dallu</p>
+            
+            <div class="envelope-container" id="envelopeContainer">
+                <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open love letter">
+                    <div class="envelope-flap" id="envelopeFlap">
+                        <div class="wax-seal" id="waxSeal" aria-label="Wax seal with A and R">
+                            <span class="seal-text">A ♥ R</span>
+                        </div>
+                    </div>
+                    <div class="envelope-body"></div>
+                </div>
+                <p class="open-hint">Tap / Click to Open 💌</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Letter Card -->
+    <div class="letter-container" id="letterContainer" aria-hidden="true">
+        <div class="letter-card" id="letterCard" role="article" aria-label="Love letter from Anjal">
+            <div class="letter-content" id="letterContent">
+                <p class="letter-line" data-line="1">You are amazing, Dallu.</p>
+                <p class="letter-line" data-line="2"></p>
+                <p class="letter-line" data-line="3">Thank you for everything — from the day we met until right now, and every single day in between.</p>
+                <p class="letter-line" data-line="4">I still can't believe I get to love you… and honestly, I don't think I'll ever stop.</p>
+                <p class="letter-line" data-line="5"></p>
+                <p class="letter-line" data-line="6">Even from far away, you feel like home to me.</p>
+                <p class="letter-line" data-line="7">I miss you in the quiet moments, in the random little things, in the way my day feels incomplete without you.</p>
+                <p class="letter-line" data-line="8"></p>
+                <p class="letter-line" data-line="9">One day, I want to see our child with your eyes and your heart — kind, beautiful, and full of love.</p>
+                <p class="letter-line" data-line="10">Because you're not just someone I love… you're my person.</p>
+                <p class="letter-line" data-line="11">The one I choose, again and again.</p>
+                <p class="letter-line" data-line="12"></p>
+                <p class="letter-line" data-line="13">Thank you for loving me, for being patient, for staying, for trying — for being you.</p>
+                <p class="letter-line" data-line="14"></p>
+                <p class="letter-line" data-line="15">And hey… call me anytime.</p>
+                <p class="letter-line" data-line="16">Even if it's just to hear my voice.</p>
+                <p class="letter-line" data-line="17"></p>
+                <p class="letter-line" data-line="18">Always yours,</p>
+                <p class="letter-line signature" data-line="19">Anjal 💘</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Easter Egg Message -->
+    <div class="easter-egg" id="easterEgg" aria-hidden="true">
+        <p>P.S. You're my favorite person.</p>
+    </div>
+
+    <!-- Kneeling Person with Rose Scene -->
+    <div class="kneeling-scene" id="kneelingScene" aria-hidden="true">
+        <div class="scene-content">
+            <!-- Option 1: Real Person Image (uncomment and add your image) -->
+            <!--
+            <div class="person-image-container">
+                <img src="kneeling-person.jpg" alt="Person kneeling with rose" class="person-image" id="personImage">
+                <div class="rose-overlay">
+                    <div class="rose">
+                        <div class="rose-stem"></div>
+                        <div class="rose-petal petal-1"></div>
+                        <div class="rose-petal petal-2"></div>
+                        <div class="rose-petal petal-3"></div>
+                        <div class="rose-petal petal-4"></div>
+                        <div class="rose-petal petal-5"></div>
+                        <div class="rose-center"></div>
+                        <div class="rose-leaf leaf-1"></div>
+                        <div class="rose-leaf leaf-2"></div>
+                    </div>
+                </div>
+            </div>
+            -->
+            
+            <!-- Option 2: Animated GIF (uncomment and add your GIF) -->
+            <!--
+            <div class="person-gif-container">
+                <img src="kneeling-person.gif" alt="Animated person kneeling" class="person-gif" id="personGif">
+            </div>
+            -->
+            
+            <!-- Option 3: Lottie Animation (requires CDN, uncomment to use) -->
+            <!--
+            <div id="lottie-container" class="lottie-container"></div>
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
+            -->
+            
+            <!-- Option 4: CSS-Drawn Animated Person (default, currently active) -->
+            <div class="floating-hearts-mobile" aria-hidden="true">
+                <span class="floating-heart">💖</span>
+                <span class="floating-heart">💕</span>
+                <span class="floating-heart">💗</span>
+                <span class="floating-heart">💓</span>
+                <span class="floating-heart">💝</span>
+                <span class="floating-heart">💘</span>
+            </div>
+            <div class="kneeling-person" id="cssPerson">
+                <!-- Head -->
+                <div class="person-head">
+                    <div class="person-face">
+                        <div class="person-eye left-eye"></div>
+                        <div class="person-eye right-eye"></div>
+                        <div class="person-smile"></div>
+                    </div>
+                </div>
+                <!-- Body -->
+                <div class="person-body"></div>
+                <!-- Arms -->
+                <div class="person-arm left-arm">
+                    <div class="person-hand left-hand">
+                        <!-- Rose -->
+                        <div class="rose">
+                            <div class="rose-stem"></div>
+                            <div class="rose-petal petal-1"></div>
+                            <div class="rose-petal petal-2"></div>
+                            <div class="rose-petal petal-3"></div>
+                            <div class="rose-petal petal-4"></div>
+                            <div class="rose-petal petal-5"></div>
+                            <div class="rose-center"></div>
+                            <div class="rose-leaf leaf-1"></div>
+                            <div class="rose-leaf leaf-2"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="person-arm right-arm"></div>
+                <!-- Legs (kneeling) -->
+                <div class="person-legs">
+                    <div class="person-leg left-leg"></div>
+                    <div class="person-leg right-leg"></div>
+                </div>
+            </div>
+            
+            <div class="scene-message">
+                <p class="scene-text">For you, always 💘</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Optional: Real Audio File -->
+    <!-- To use real audio: 
+         1. Add an audio file (e.g., "all-of-me.mp3") to the same folder
+         2. Uncomment the audio element below and update the src
+         3. Set useRealAudio = true in script.js playAllOfMe function
+    -->
+    <!--
+    <audio id="backgroundMusic" preload="auto" loop>
+        <source src="all-of-me.mp3" type="audio/mpeg">
+        <source src="all-of-me.ogg" type="audio/ogg">
+    </audio>
+    -->
+
+    <script src="script.js"></script>
+</body>
+</html>
