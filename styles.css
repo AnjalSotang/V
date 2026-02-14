@@ -24,10 +24,17 @@
 body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
     overflow-x: hidden;
+    overflow-y: auto;
     min-height: 100vh;
     position: relative;
     color: var(--text-dark);
     background: var(--blush-pink);
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+}
+
+body::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
 }
 
 /* Background */
@@ -351,6 +358,7 @@ body {
     opacity: 0;
     pointer-events: none;
     backdrop-filter: blur(10px);
+    z-index: 0;
 }
 
 .intro-content {
@@ -622,18 +630,29 @@ body {
     width: 100%;
     height: 100%;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
     z-index: 200;
     padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.5s ease;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+}
+
+.letter-container::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
 }
 
 .letter-container.visible {
     opacity: 1;
     pointer-events: all;
+    overflow-y: auto;
+    overflow-x: hidden;
 }
 
 .letter-card {
@@ -655,16 +674,26 @@ body {
     padding: clamp(2rem, 6vw, 3.5rem);
     max-width: min(90%, 600px);
     width: 100%;
+    max-height: calc(100vh - 40px);
     box-shadow: 
         0 20px 60px rgba(0, 0, 0, 0.2), 
         0 0 40px rgba(255, 182, 193, 0.3),
         inset 0 1px 0 rgba(255, 255, 255, 0.6),
         inset 0 -1px 0 rgba(0, 0, 0, 0.05);
     position: relative;
-    overflow: hidden;
+    overflow-y: auto;
+    overflow-x: hidden;
     cursor: pointer;
-    transform: translateY(100vh) scale(0.9);
+    transform: translateY(20px) scale(0.95);
     transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.8s ease;
+    margin: max(20px, env(safe-area-inset-top)) auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+}
+
+.letter-card::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
 }
 
 .letter-container.visible .letter-card {
@@ -738,6 +767,8 @@ body {
 .letter-content {
     position: relative;
     z-index: 1;
+    min-height: 100%;
+    padding-bottom: 2rem;
 }
 
 .letter-line {
@@ -927,10 +958,33 @@ body {
     .letter-card {
         max-width: 600px;
         padding: 3.5rem;
+        max-height: calc(100vh - 60px);
     }
 
     .letter-line {
         font-size: 1.25rem;
+    }
+    
+    .letter-container {
+        align-items: center;
+    }
+}
+
+/* Mobile Scrolling Improvements */
+@media (max-width: 767px) {
+    .letter-container {
+        align-items: flex-start;
+        padding-top: max(10px, env(safe-area-inset-top));
+    }
+    
+    .letter-card {
+        max-height: calc(100vh - 20px);
+        margin-top: 10px;
+        margin-bottom: 20px;
+    }
+    
+    .letter-content {
+        padding-bottom: 3rem;
     }
 }
 
@@ -963,6 +1017,14 @@ body {
         rgba(230, 217, 255, 0.15) 50%,
         transparent 100%
     );
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+}
+
+.kneeling-scene::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
 }
 
 /* Real Person Image Container */
